@@ -4,283 +4,713 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA | Creative Digital Studio</title>
+<title>A Special Day | Mam Ayesha</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --pink: #ff6ec7;
+    --purple: #b388ff;
+    --gold: #ffd98a;
+    --white: #fff;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #080811;
-    color: white;
+    min-height: 100vh;
     overflow-x: hidden;
+    background: #080014;
+    color: white;
+    font-family: 'Outfit', sans-serif;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 8%;
-    background: #080811;
-    border-bottom: 1px solid #222;
+/* Animated Galaxy Background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(ellipse at 20% 20%, #41115f 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #20105b 0%, transparent 45%),
+        linear-gradient(135deg, #05000d, #100021, #080014);
+    background-size: 200% 200%;
+    animation: galaxy 12s ease infinite alternate;
 }
 
-.logo {
-    font-size: 28px;
-    font-weight: bold;
-    color: #a78bfa;
-    letter-spacing: 3px;
+@keyframes galaxy {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
 }
 
-nav a {
-    color: #ccc;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 14px;
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white 90%, transparent),
+      radial-gradient(1px 1px at 70% 60%, white 90%, transparent),
+      radial-gradient(2px 2px at 40% 80%, #ffb9f7 90%, transparent),
+      radial-gradient(1px 1px at 85% 15%, white 90%, transparent),
+      radial-gradient(2px 2px at 15% 75%, #d8baff 90%, transparent);
+    background-size: 180px 180px;
+    animation: starsMove 30s linear infinite;
+}
+
+@keyframes starsMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-180px); }
+}
+
+.orb {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .28;
+    z-index: -1;
+    animation: float 10s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    background: #ff35c8;
+    top: 5%;
+    left: -100px;
+}
+
+.orb.two {
+    background: #653bff;
+    bottom: 0;
+    right: -100px;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    to { transform: translate(120px, 80px) scale(1.3); }
+}
+
+/* Background Music Player */
+
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    padding: 12px 19px;
+    border-radius: 30px;
+    border: 1px solid #ff9fe5;
+    background: linear-gradient(135deg, #6f2c91dd, #35135ddd);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 20px #ff6ec755;
     transition: .3s;
 }
 
-nav a:hover {
-    color: #a78bfa;
+.music-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #ff6ec788;
 }
 
-.hero {
-    min-height: 85vh;
+.music-btn.playing {
+    border-color: #ffd98a;
+    animation: musicGlow 2s infinite alternate;
+}
+
+@keyframes musicGlow {
+    to { box-shadow: 0 0 25px #ffd98a66; }
+}
+
+/* Main Card */
+
+.container {
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-    background:
-    radial-gradient(ellipse at center, #292044 0%, #080811 70%);
-}
-
-.tag {
-    color: #c4b5fd;
-    border: 1px solid #6d28d9;
-    padding: 10px 20px;
-    border-radius: 30px;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(40px, 8vw, 85px);
-    max-width: 900px;
-    line-height: 1.1;
-    margin-bottom: 25px;
-}
-
-.hero h1 span {
-    color: #a78bfa;
-}
-
-.hero p {
-    max-width: 600px;
-    color: #aaa;
-    font-size: 17px;
-    line-height: 1.8;
-}
-
-.btn {
-    display: inline-block;
-    padding: 15px 30px;
-    background: #8b5cf6;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    margin-top: 30px;
-    transition: .3s;
-}
-
-.btn:hover {
-    background: #6d28d9;
-    transform: translateY(-3px);
-}
-
-section {
-    padding: 90px 8%;
-}
-
-.heading {
-    text-align: center;
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.subheading {
-    text-align: center;
-    color: #999;
-    margin-bottom: 50px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 25px;
+    padding: 75px 18px 30px;
 }
 
 .card {
-    background: #11111d;
-    padding: 35px;
-    border: 1px solid #252536;
-    border-radius: 15px;
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    border-color: #8b5cf6;
-}
-
-.card .icon {
-    font-size: 40px;
-    margin-bottom: 20px;
-}
-
-.card h3 {
-    font-size: 22px;
-    margin-bottom: 15px;
-}
-
-.card p {
-    color: #aaa;
-    line-height: 1.7;
-}
-
-.about {
-    background: #10101a;
+    width: 100%;
+    max-width: 750px;
+    padding: 45px 30px;
     text-align: center;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 30px;
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(18px);
+    box-shadow:
+        0 0 40px rgba(180,70,255,.12),
+        inset 0 0 30px rgba(255,255,255,.025);
+    animation: appear 1.5s ease;
 }
 
-.about p {
-    color: #aaa;
-    max-width: 700px;
-    margin: auto;
-    line-height: 1.9;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.contact {
-    text-align: center;
-    background:
-    radial-gradient(ellipse at center, #211738, #080811 70%);
+.tag {
+    color: #d4a9ff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
 }
 
-footer {
-    padding: 25px;
-    text-align: center;
-    border-top: 1px solid #222;
-    color: #888;
+h1 {
+    font-size: clamp(35px, 8vw, 70px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #fff, #ff8cde, #bba1ff, #fff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 300%; }
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(35px, 7vw, 60px);
+    color: var(--gold);
+    margin-top: 15px;
+    text-shadow: 0 0 20px #ffbb5c55;
+}
+
+.message {
+    max-width: 530px;
+    margin: 25px auto;
+    color: #d8cde9;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* Countdown */
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.time-box {
+    min-width: 95px;
+    padding: 20px 15px;
+    border: 1px solid #ffffff25;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff12, #ffffff04);
+    box-shadow: 0 0 20px #b36bff15;
+    animation: pulse 3s infinite alternate;
+}
+
+@keyframes pulse {
+    to { box-shadow: 0 0 25px #d76bff35; }
+}
+
+.time-box span {
+    display: block;
+    font-size: 35px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.time-box small {
+    color: #bba6d6;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.status {
+    color: #f4c5ff;
     font-size: 13px;
+    margin: 15px 0;
 }
 
-@media(max-width:600px) {
-    header {
-        padding: 20px;
-        flex-direction: column;
-        gap: 20px;
-    }
+.sound-btn {
+    border: 1px solid #ff9fe5;
+    background: #ff6ec715;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+    font-family: inherit;
+}
 
-    nav a {
-        margin: 0 8px;
-        font-size: 12px;
-    }
+.sound-btn:hover {
+    background: #ff6ec740;
+    box-shadow: 0 0 20px #ff6ec755;
+    transform: scale(1.05);
+}
 
-    section {
-        padding: 65px 20px;
-    }
+.hidden {
+    display: none !important;
+}
 
-    .heading {
-        font-size: 30px;
+/* Birthday Reveal */
+
+.birthday {
+    animation: reveal 2s ease forwards;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.birthday h1 {
+    font-size: clamp(40px, 10vw, 90px);
+    animation: birthdayGlow 2s infinite alternate;
+}
+
+@keyframes birthdayGlow {
+    to {
+        filter: drop-shadow(0 0 25px #ff6ec7);
     }
+}
+
+.cake {
+    font-size: 70px;
+    margin: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+.wish {
+    font-size: 17px;
+    line-height: 2;
+    color: #f2dfff;
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #8e7da8;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    z-index: 5;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: .1;
+    }
+}
+
+/* Floating Hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    color: #ff80d5;
+    z-index: 1;
+    animation: heartFloat 8s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes heartFloat {
+    to {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 480px) {
+    .card { padding: 35px 18px; }
+    .time-box { min-width: 65px; padding: 15px 10px; }
+    .time-box span { font-size: 26px; }
+    .countdown { gap: 8px; }
+    .music-btn { padding: 10px 15px; font-size: 12px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">NOVA.</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+<!-- BACKGROUND SONG: upload music.mp3 beside index.html -->
 
-<section class="hero" id="home">
-    <div class="tag">CREATIVE DIGITAL STUDIO</div>
+<audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
 
-    <h1>We Build Brands<br>
-    <span>Beyond Ordinary.</span></h1>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    🎵 Play Music
+</button>
 
-    <p>
-        Transform your ideas into powerful digital experiences.
-        We combine creativity, technology and strategy to help
-        your brand stand out in the digital world.
-    </p>
+<div class="background"></div>
+<div class="stars"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
 
-    <a href="#services" class="btn">Explore Our Services →</a>
-</section>
+<div class="container">
+    <main class="card" id="mainCard">
 
-<section id="services">
-    <h2 class="heading">What We Do</h2>
-    <p class="subheading">Creative solutions for a digital world.</p>
+        <div class="tag">A little surprise is waiting ✨</div>
 
-    <div class="cards">
+        <h1>A Special Day</h1>
+        <div class="script">For Mam Ayesha</div>
 
-        <div class="card">
-            <div class="icon">🎨</div>
-            <h3>Creative Design</h3>
-            <p>Beautiful visuals, branding and modern designs that make your business unforgettable.</p>
+        <p class="message">
+            Some people make the world brighter just by being in it.
+            Someone truly special deserves a moment filled with love,
+            happiness and beautiful surprises.
+        </p>
+
+        <div id="countdownSection">
+            <div class="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>DAYS</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>HOURS</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>MINUTES</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>SECONDS</small>
+                </div>
+            </div>
+
+            <div class="status" id="status">
+                The surprise unlocks at midnight ✨
+            </div>
+
+            <button class="sound-btn" id="soundBtn">
+                🔊 Enable Countdown Sound
+            </button>
         </div>
 
-        <div class="card">
-            <div class="icon">📱</div>
-            <h3>Social Media</h3>
-            <p>Content creation, social media strategy and digital marketing to grow your audience.</p>
+        <section id="birthdaySection" class="hidden birthday">
+            <div class="cake">🎂</div>
+
+            <h1>Happy Birthday!</h1>
+            <div class="script">Dear Mam Ayesha 💖</div>
+
+            <p class="wish">
+                Wishing you a beautiful birthday filled with endless
+                happiness, peaceful moments and countless reasons to smile.
+
+                <br><br>
+
+                Thank you for being such a wonderful teacher.
+                Your kindness, guidance and dedication make a
+                difference that words can never fully express.
+
+                <br><br>
+
+                May your every day be filled with joy, success,
+                love and beautiful memories.
+
+                <br><br>
+
+                <strong>Happy Birthday, Mam! 🌸</strong>
+            </p>
+
+            <div class="cake">🎉 💐 🎁</div>
+        </section>
+
+        <div class="footer">
+            MADE WITH LOVE & RESPECT ✦
         </div>
 
-        <div class="card">
-            <div class="icon">💻</div>
-            <h3>Web Development</h3>
-            <p>Responsive and modern websites designed to showcase your brand and attract customers.</p>
-        </div>
+    </main>
+</div>
 
-    </div>
-</section>
+<script>
 
-<section class="about" id="about">
-    <h2 class="heading">Who We Are</h2>
-    <p>
-        NOVA is a creative digital studio focused on building
-        modern brands and powerful online experiences.
-        Our mission is to turn ambitious ideas into meaningful
-        digital identities.
-    </p>
-</section>
+/* Background Music */
 
-<section class="contact" id="contact">
-    <h2 class="heading">Ready to Start?</h2>
-    <p class="subheading">
-        Let's create something extraordinary together.
-    </p>
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
 
-    <a href="mailto:hello@example.com" class="btn">
-        Contact Us →
-    </a>
-</section>
+music.volume = 0.30;
 
-<footer>
-    © 2026 NOVA Creative Studio. All Rights Reserved.
-</footer>
+let musicPlaying = false;
+
+async function toggleMusic() {
+
+    if (!musicPlaying) {
+
+        try {
+            await music.play();
+
+            musicPlaying = true;
+            musicBtn.textContent = "🎵 Music Playing";
+            musicBtn.classList.add("playing");
+
+        } catch (error) {
+
+            musicBtn.textContent = "🎵 Tap Again to Play";
+
+        }
+
+    } else {
+
+        music.pause();
+
+        musicPlaying = false;
+        musicBtn.textContent = "🔇 Music Paused";
+        musicBtn.classList.remove("playing");
+
+    }
+}
+
+/* Pakistan Midnight Countdown: 1 January 2027 */
+
+const target = new Date("2027-01-01T00:00:00+05:00").getTime();
+
+const days = document.getElementById("days");
+const hours = document.getElementById("hours");
+const minutes = document.getElementById("minutes");
+const seconds = document.getElementById("seconds");
+
+const countdownSection = document.getElementById("countdownSection");
+const birthdaySection = document.getElementById("birthdaySection");
+const status = document.getElementById("status");
+const soundBtn = document.getElementById("soundBtn");
+
+let audioContext = null;
+let soundEnabled = false;
+let unlocked = false;
+let lastSecond = -1;
+
+/* Countdown Sound */
+
+soundBtn.addEventListener("click", async () => {
+
+    try {
+
+        if (!audioContext) {
+            audioContext = new (window.AudioContext ||
+                               window.webkitAudioContext)();
+        }
+
+        await audioContext.resume();
+
+        soundEnabled = true;
+        soundBtn.textContent = "🔊 Countdown Sound Enabled";
+
+        playTick();
+
+    } catch (e) {
+
+        soundBtn.textContent = "Sound unavailable in this browser";
+
+    }
+
+});
+
+function playTick() {
+
+    if (!soundEnabled || !audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = 750;
+
+    gain.gain.setValueAtTime(0.07, audioContext.currentTime);
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.12
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.12);
+
+}
+
+/* Confetti Animation */
+
+function confettiBurst() {
+
+    for (let i = 0; i < 130; i++) {
+
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background = [
+            "#ff6ec7",
+            "#ffd98a",
+            "#b388ff",
+            "#6effd8",
+            "#ffffff"
+        ][Math.floor(Math.random() * 5)];
+
+        piece.style.animationDuration =
+            (3 + Math.random() * 5) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 10000);
+
+    }
+
+}
+
+/* Floating Hearts */
+
+function floatingHearts() {
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    heart.textContent = [
+        "💖",
+        "💕",
+        "✨",
+        "💗",
+        "🌸"
+    ][Math.floor(Math.random() * 5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+}
+
+/* Birthday Reveal */
+
+function unlockBirthday() {
+
+    if (unlocked) return;
+
+    unlocked = true;
+
+    countdownSection.classList.add("hidden");
+    birthdaySection.classList.remove("hidden");
+
+    document.querySelector(".tag").textContent =
+        "Today is your special day ✨";
+
+    document.querySelector(".message").textContent =
+        "A beautiful surprise, made especially for you!";
+
+    confettiBurst();
+
+    setInterval(confettiBurst, 7000);
+    setInterval(floatingHearts, 1000);
+
+}
+
+/* Countdown Update */
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const difference = target - now;
+
+    if (difference <= 0) {
+
+        days.textContent = "00";
+        hours.textContent = "00";
+        minutes.textContent = "00";
+        seconds.textContent = "00";
+
+        unlockBirthday();
+
+        return;
+
+    }
+
+    const d = Math.floor(difference / 86400000);
+
+    const h = Math.floor(
+        (difference % 86400000) / 3600000
+    );
+
+    const m = Math.floor(
+        (difference % 3600000) / 60000
+    );
+
+    const s = Math.floor(
+        (difference % 60000) / 1000
+    );
+
+    days.textContent = String(d).padStart(2, "0");
+    hours.textContent = String(h).padStart(2, "0");
+    minutes.textContent = String(m).padStart(2, "0");
+    seconds.textContent = String(s).padStart(2, "0");
+
+    if (soundEnabled && s !== lastSecond) {
+        playTick();
+    }
+
+    lastSecond = s;
+
+    if (difference < 60000) {
+
+        status.textContent =
+            "Almost time for the surprise! 💖";
+
+    } else {
+
+        status.textContent =
+            "The surprise unlocks at midnight ✨";
+
+    }
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 200);
+
+</script>
 
 </body>
 </html>
