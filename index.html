@@ -347,12 +347,12 @@ h1 {
 
 <body>
 
-<audio id="bgMusic" loop preload="auto">
-    <source src="music.mp3" type="audio/mpeg">
+<audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="./music.mp3" type="audio/mpeg">
 </audio>
 
 <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
-    🎵 Play Music
+    🎵 Play Birthday Music
 </button>
 
 <div class="background"></div>
@@ -369,9 +369,9 @@ h1 {
         <div class="script">For Mam Ayesha</div>
 
         <p class="message">
-            Some people make the world brighter just by being in it.
-            Someone truly special deserves a moment filled with love,
-            happiness and beautiful surprises.
+            Kuch log apni maujoodgi se duniya ko khoobsurat bana dete hain.
+            Ek khaas shakhs ke liye ek khaas din,
+            khushiyon aur mohabbat se bhara hua! ✨
         </p>
 
         <div id="countdownSection">
@@ -395,7 +395,7 @@ h1 {
             </div>
 
             <div class="status" id="status">
-                The surprise unlocks at midnight ✨
+                Surprise midnight par unlock hoga ✨
             </div>
 
             <button class="sound-btn" id="soundBtn">
@@ -424,11 +424,19 @@ h1 {
 
                 <br><br>
 
-                Aap hamesha khush rahain, sehatmand rahain aur yunhi sab ko inspire karti rahain.
+                Aap hamesha khush rahain, sehatmand rahain
+                aur yunhi sab ko inspire karti rahain.
+
                 <br><br>
+
                 <strong>Salgirah Mubarak, Mam! 🎂💐</strong>
+
                 <br><br>
-                <strong>✨ Please full website visit karein — aage bhi bohat se surprises hain! ✨</strong>
+
+                <strong>
+                    ✨ Please full website visit karein —
+                    aage bhi bohat se surprises hain! ✨
+                </strong>
             </p>
 
             <div class="cake">🎉 💐 🎁</div>
@@ -449,22 +457,26 @@ const musicBtn = document.getElementById("musicBtn");
 music.volume = 0.30;
 
 let musicPlaying = false;
+let musicUnlocked = false;
 
+/* Music button */
 async function toggleMusic() {
-    if (!musicPlaying) {
-        try {
+    try {
+        if (musicPlaying) {
+            music.pause();
+            musicPlaying = false;
+            musicBtn.textContent = "🎵 Play Birthday Music";
+            musicBtn.classList.remove("playing");
+        } else {
             await music.play();
             musicPlaying = true;
-            musicBtn.textContent = "🎵 Music Playing";
+            musicUnlocked = true;
+            musicBtn.textContent = "🔇 Pause Birthday Music";
             musicBtn.classList.add("playing");
-        } catch (error) {
-            musicBtn.textContent = "🎵 Tap Again to Play";
         }
-    } else {
-        music.pause();
-        musicPlaying = false;
-        musicBtn.textContent = "🔇 Music Paused";
-        musicBtn.classList.remove("playing");
+    } catch (error) {
+        musicBtn.textContent = "⚠️ Music Error - Check MP3";
+        console.error("Music playback error:", error);
     }
 }
 
@@ -486,16 +498,40 @@ let soundEnabled = false;
 let unlocked = false;
 let lastSecond = -1;
 
+/* Countdown sound enable */
 soundBtn.addEventListener("click", async () => {
     try {
         if (!audioContext) {
             audioContext = new (window.AudioContext ||
                                window.webkitAudioContext)();
         }
+
         await audioContext.resume();
+
         soundEnabled = true;
         soundBtn.textContent = "🔊 Countdown Sound Enabled";
         playTick();
+
+        /*
+        Browser audio permission ko user click ke zariye unlock
+        karne ki koshish. Music abhi sunai nahi dega.
+        */
+        if (!musicUnlocked) {
+            const oldVolume = music.volume;
+            music.volume = 0;
+
+            try {
+                await music.play();
+                music.pause();
+                music.currentTime = 0;
+                musicUnlocked = true;
+            } catch (err) {
+                console.log("Music unlock will require Play Music button.");
+            }
+
+            music.volume = oldVolume;
+        }
+
     } catch (e) {
         soundBtn.textContent = "Sound unavailable in this browser";
     }
@@ -523,6 +559,7 @@ function playTick() {
     oscillator.stop(audioContext.currentTime + 0.12);
 }
 
+/* Confetti */
 function confettiBurst() {
     for (let i = 0; i < 130; i++) {
         const piece = document.createElement("div");
@@ -548,6 +585,7 @@ function confettiBurst() {
     }
 }
 
+/* Floating hearts */
 function floatingHearts() {
     const heart = document.createElement("div");
     heart.className = "heart";
@@ -564,9 +602,31 @@ function floatingHearts() {
     setTimeout(() => heart.remove(), 10000);
 }
 
+/* Birthday Music */
+async function startBirthdayMusic() {
+    music.currentTime = 0;
+
+    try {
+        await music.play();
+
+        musicPlaying = true;
+        musicUnlocked = true;
+
+        musicBtn.textContent = "🔇 Pause Birthday Music";
+        musicBtn.classList.add("playing");
+
+    } catch (error) {
+        musicBtn.textContent = "🎵 Tap to Play Birthday Music";
+        musicBtn.classList.remove("playing");
+
+        console.log("Browser blocked autoplay. Tap music button.");
+    }
+}
+
 /* Birthday Reveal */
 function unlockBirthday() {
     if (unlocked) return;
+
     unlocked = true;
 
     countdownSection.classList.add("hidden");
@@ -580,14 +640,7 @@ function unlockBirthday() {
 
     confettiBurst();
 
-    music.currentTime = 0;
-    music.play().then(() => {
-        musicPlaying = true;
-        musicBtn.textContent = "🎵 Birthday Music Playing";
-        musicBtn.classList.add("playing");
-    }).catch(() => {
-        musicBtn.textContent = "🎵 Tap to Play Birthday Music";
-    });
+    startBirthdayMusic();
 
     setInterval(confettiBurst, 7000);
     setInterval(floatingHearts, 1000);
